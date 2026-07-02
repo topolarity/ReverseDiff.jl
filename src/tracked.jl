@@ -47,9 +47,9 @@ making the below implementation preferable.
 mutable struct TrackedReal{V<:Real,D<:Real,O} <: Real
     value::V
     deriv::D
-    tape::InstructionTape
-    index::Int
-    origin::O
+    const tape::InstructionTape
+    const index::Int
+    const origin::O
     TrackedReal{V,D,O}(value, deriv, tape, index, origin) where {V,D,O} = new{V,D,O}(value, deriv, tape, index, origin)
     TrackedReal{V,D,O}(value, deriv, tape) where {V,D,O} = new{V,D,O}(value, deriv, tape, NULL_INDEX)
     TrackedReal{V,D,O}(value, deriv) where {V,D,O} = new{V,D,O}(value, deriv, NULL_TAPE, NULL_INDEX)
