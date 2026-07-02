@@ -6,7 +6,7 @@ abstract type AbstractInstruction end
 
 const InstructionTape = Vector{AbstractInstruction}
 
-function record!(tp::InstructionTape, ::Type{InstructionType}, args...) where InstructionType
+@noinline function record!(tp::InstructionTape, ::Type{InstructionType}, args...) where InstructionType
     tp !== NULL_TAPE && push!(tp, InstructionType(args...))
     return nothing
 end
